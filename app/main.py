@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 """REST API + роздача React-інтерфейсу (клієнтська частина: /, адмін-частина: /admin)."""
+=======
+"""REST API + роздача веб-інтерфейсу (клієнтська частина: /, адмін-частина: /admin)."""
+>>>>>>> 59f9ca6884ae3675dda5995260a33535df3702ce
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -142,6 +146,7 @@ def report(name: str, db=Depends(get_db)):
     return REPORTS[name].generate(db)
 
 
+<<<<<<< HEAD
 # ---------------- Web UI (React SPA, зібраний у static/) ----------------
 app.mount("/assets", StaticFiles(directory=STATIC / "assets", check_dir=False), name="assets")
 
@@ -155,3 +160,15 @@ def spa(path: str):
     if not index.exists():
         raise HTTPException(503, "Фронтенд не зібрано: виконайте `cd frontend && npm install && npm run build`")
     return FileResponse(index)
+=======
+# ---------------- Web UI ----------------
+@app.get("/", include_in_schema=False)
+def index(): return FileResponse(STATIC / "index.html")
+
+
+@app.get("/admin", include_in_schema=False)
+def admin(): return FileResponse(STATIC / "admin.html")
+
+
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+>>>>>>> 59f9ca6884ae3675dda5995260a33535df3702ce

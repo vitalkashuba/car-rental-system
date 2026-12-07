@@ -35,6 +35,7 @@ def test_patterns():
     assert v.price_per_day == 2200 and v.deposit == 22000
     p = calculate_price(v, 2, 0, t)
     assert round(p["total"], 2) == round(2200 * 2 * 1.10, 2)
+<<<<<<< HEAD
 
 
 def test_spa_routes():
@@ -44,3 +45,5 @@ def test_spa_routes():
             assert r.status_code == 200 and '<div id="root">' in r.text
         assert c.get("/api/nope").status_code == 404
         assert c.get("/docs").status_code == 200
+=======
+>>>>>>> 59f9ca6884ae3675dda5995260a33535df3702ce

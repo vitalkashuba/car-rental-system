@@ -3,4 +3,7 @@ __pycache__/
 .venv/
 carrental.db
 .pytest_cache/
+<<<<<<< HEAD
 frontend/node_modules/
+=======
+>>>>>>> 59f9ca6884ae3675dda5995260a33535df3702ce
