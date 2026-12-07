@@ -1,0 +1,7 @@
+digraph A{rankdir=TB;node[shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=11,width=3.2];edge[fontname="DejaVu Sans",fontsize=9];
+ ui[label="Presentation: веб-інтерфейс (HTML/CSS/JS)\nклієнтська частина  /   адмін-частина",fillcolor="#dbe7ff"];
+ api[label="API-шар: FastAPI REST-контролери\n(валідація Pydantic, DI, X-Admin-Key)",fillcolor="#cfe8ff"];
+ fac[label="Бізнес-логіка: RentalFacade\nBuilder · Strategy · Decorator · Observer · Template Method",fillcolor="#e7f7e7"];
+ dom[label="Domain / ORM-моделі (SQLAlchemy)\nVehicle · Client · Rental · FinanceRecord · Notification",fillcolor="#fff3dc"];
+ db[label="SQLite (Singleton Database)",shape=cylinder,fillcolor="#f1e6ff"];
+ ui->api[label="HTTP / JSON"];api->fac;fac->dom;dom->db;}

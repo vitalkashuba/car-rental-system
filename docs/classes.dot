@@ -1,0 +1,38 @@
+digraph C{rankdir=TB;nodesep=0.3;ranksep=0.65;splines=polyline;
+ node[shape=record,fontname="DejaVu Sans",fontsize=11,style=filled,fillcolor="#ffffff"];edge[fontname="DejaVu Sans",fontsize=9];
+ API[label="{FastAPI controllers (REST)|/api/vehicles, /clients, /rentals\l/reports, /notifications\l}",fillcolor="#e0e0e0"];
+ DB[label="{Database «Singleton»|-_instance\l+engine\l|+__new__()\l+session()\l}",fillcolor="#ff9ad5"];
+ RF[label="{RentalFacade «Facade»|-db, -bus\l|+quote()\l+rent()\l+return_vehicle()\l}",fillcolor="#7fe5f0"];
+ VC[label="{VehicleCreator «Factory Method»|class_coeff, deposit_days\l|+register()\l+make_vehicle()*\l}",fillcolor="#c9966b"];
+ VCs[label="{Economy / Suv / Minivan /\lPremiumCreator|+make_vehicle()\l}",fillcolor="#c9966b"];
+ RB[label="{RentalBuilder «Builder»|-client, -vehicle, -period\l|+for_client()\l+with_vehicle()\l+for_period()\l+build(): Rental\l}",fillcolor="#ffb347"];
+ RP[label="{Report «Template Method»|title\l|+generate()\l#collect()*\l#columns()*\l#summarize()*\l}",fillcolor="#b0c4de"];
+ RPs[label="{OccupancyReport /\lFinanceReport|}",fillcolor="#b0c4de"];
+ TS[label="{TariffStrategy «Strategy»|+discount(days)*\l}",fillcolor="#fff27a"];
+ TSs[label="{DailyTariff 0% /\lWeeklyTariff 10% /\lMonthlyTariff 20%|}",fillcolor="#fff27a"];
+ FS[label="{DamageFineStrategy «Strategy»|+fine(vehicle)*\l}",fillcolor="#fff27a"];
+ FSs[label="{NoDamage / DirtyInterior /\lMinorDamage / MajorDamage|}",fillcolor="#fff27a"];
+ PCm[label="{PriceComponent «Decorator»|+cost()*\l+describe()*\l}",fillcolor="#b9a3ff"];
+ BP[label="{BasePrice|price, days, tariff\l}",fillcolor="#b9a3ff"];
+ PD[label="{PriceDecorator|-wrapped\l}",fillcolor="#b9a3ff"];
+ PDs[label="{YearSurchargeDecorator /\lLoyaltyDiscountDecorator|}",fillcolor="#b9a3ff"];
+ EB[label="{EventBus «Subject»|-subs\l|+subscribe()\l+publish()\l}",fillcolor="#7ee07e"];
+ OB[label="{Observer «Observer»|+update(event, ctx)*\l}",fillcolor="#7ee07e"];
+ OBs[label="{VehicleStatusObserver /\lFinanceObserver /\lNotificationObserver|}",fillcolor="#7ee07e"];
+ Vehicle[label="{Vehicle|id, brand, model, vtype, year\lprice_per_day, deposit, status\l}"];
+ Client[label="{Client|id, full_name, address, phone\l}"];
+ Rental[label="{Rental|id, issue_date, expected_return, actual_return\ldays, rent_price, deposit, fine\ldeposit_returned, status\l}"];
+ Fin[label="{FinanceRecord|kind, amount\l}"];Note[label="{Notification|client_id, message\l}"];
+ API->RF[arrowhead=open];API->RP[arrowhead=open];API->VC[arrowhead=open];API->DB[arrowhead=open,label=" get_db (DI)"];
+ RF->RB[arrowhead=open,label=" uses"];RF->EB[arrowhead=diamond,label=" owns"];RF->FS[arrowhead=odiamond,label=" uses"];
+ VC->VCs[dir=back,arrowtail=empty];RP->RPs[dir=back,arrowtail=empty];TS->TSs[dir=back,arrowtail=empty];FS->FSs[dir=back,arrowtail=empty];
+ PCm->BP[dir=back,arrowtail=empty];PCm->PD[dir=back,arrowtail=empty];PD->PDs[dir=back,arrowtail=empty];PD->PCm[arrowhead=odiamond,constraint=false];
+ BP->TS[arrowhead=odiamond,label=" uses"];RB->PCm[style=dashed,arrowhead=open,label=" price"];
+ EB->OB[arrowhead=odiamond,label=" notifies"];OB->OBs[dir=back,arrowtail=empty];
+ VC->Vehicle[style=dashed,arrowhead=open,label=" creates"];RB->Rental[style=dashed,arrowhead=open,label=" builds"];RP->Rental[style=dashed,arrowhead=open,label=" reads"];
+ OBs->Vehicle[style=dashed,arrowhead=open];OBs->Fin[style=dashed,arrowhead=open];OBs->Note[style=dashed,arrowhead=open];
+ Client->Rental[arrowhead=none,taillabel="1",headlabel="*"];Vehicle->Rental[arrowhead=none,taillabel="1",headlabel="*"];Rental->Fin[arrowhead=none,taillabel="1",headlabel="*"];Client->Note[arrowhead=none,taillabel="1",headlabel="*"];
+ subgraph cluster_l{label="Умовні позначення";fontsize=11;style=dashed;color="#888888";node[shape=box,fontsize=11];
+  l1[label="Singleton",fillcolor="#ff9ad5"];l2[label="Factory Method",fillcolor="#c9966b"];l3[label="Builder",fillcolor="#ffb347"];l4[label="Facade",fillcolor="#7fe5f0"];
+  l5[label="Strategy",fillcolor="#fff27a"];l6[label="Decorator",fillcolor="#b9a3ff"];l7[label="Observer",fillcolor="#7ee07e"];l8[label="Template Method",fillcolor="#b0c4de"];{rank=same;l1;l2;l3;l4;l5;l6;l7;l8}}
+}
