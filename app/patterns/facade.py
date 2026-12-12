@@ -1,4 +1,3 @@
-"""Facade: єдина точка входу до бізнес-логіки прокату (приховує builder, pricing, observer, БД)."""
 from datetime import date
 from ..models import Client, Vehicle, Rental
 from .builder import RentalBuilder, DomainError

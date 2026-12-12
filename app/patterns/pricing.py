@@ -1,4 +1,3 @@
-"""Strategy (тариф за терміном, штрафи за стан авто) + Decorator (надбавки/знижки до ціни)."""
 from abc import ABC, abstractmethod
 from datetime import date
 

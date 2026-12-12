@@ -1,4 +1,4 @@
-"""Початкові дані для демонстрації."""
+
 from datetime import date, timedelta
 from .models import Vehicle, Client
 from .patterns.factory import get_creator

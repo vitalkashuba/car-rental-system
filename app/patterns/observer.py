@@ -1,4 +1,3 @@
-"""Observer: подієва шина. Підписники реагують на події прокату незалежно один від одного."""
 from abc import ABC, abstractmethod
 from ..models import FinanceRecord, Notification
 

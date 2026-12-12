@@ -1,16 +1,16 @@
-"""Factory Method: кожен тип авто створюється власним creator-ом зі своїми коефіцієнтами."""
+
 from abc import ABC, abstractmethod
 from ..models import Vehicle
 
 
 class VehicleCreator(ABC):
     vtype: str
-    class_coeff: float      # множник до базової ціни класу
-    deposit_days: int       # застава = ціна доби * deposit_days
+    class_coeff: float      
+    deposit_days: int     
 
     @abstractmethod
     def make_vehicle(self, brand: str, model: str, year: int, base_price: float) -> Vehicle:
-        """Фабричний метод - підкласи визначають, який продукт створюється."""
+        
 
     def register(self, brand, model, year, base_price) -> Vehicle:
         if base_price <= 0:

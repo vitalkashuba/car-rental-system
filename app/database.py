@@ -1,4 +1,4 @@
-"""Singleton: єдине з'єднання з БД на весь застосунок."""
+
 import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker

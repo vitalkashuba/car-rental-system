@@ -1,4 +1,3 @@
-"""Template Method: скелет генерації звіту фіксований, кроки collect/columns/summarize - у підкласах."""
 from abc import ABC, abstractmethod
 from datetime import date
 from ..models import Vehicle, Rental

@@ -1,12 +1,10 @@
-"""Builder: покрокове складання угоди прокату з валідацією і розрахунком ціни."""
+
 from datetime import date
 from ..models import Client, Vehicle, Rental
 from .pricing import calculate_price
 
-
 class DomainError(Exception):
     pass
-
 
 class RentalBuilder:
     def __init__(self, db):

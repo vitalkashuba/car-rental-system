@@ -1,4 +1,4 @@
-"""ORM-моделі (SQLAlchemy). Таблиці: vehicles, clients, rentals, finance_records, notifications."""
+
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, Float, Date, DateTime, ForeignKey
 from sqlalchemy.orm import declarative_base, relationship
@@ -11,11 +11,11 @@ class Vehicle(Base):
     id = Column(Integer, primary_key=True)
     brand = Column(String(50), nullable=False)
     model = Column(String(50), nullable=False)
-    vtype = Column(String(20), nullable=False)          # economy | suv | premium | minivan
+    vtype = Column(String(20), nullable=False)          # economy |suv    | premium     | minivan
     year = Column(Integer, nullable=False)
-    price_per_day = Column(Float, nullable=False)       # ціна прокату за добу, грн
-    deposit = Column(Float, nullable=False)             # заставна сума, грн
-    status = Column(String(20), default="available")    # available | rented | maintenance
+    price_per_day = Column(Float, nullable=False)       # ціна прокату за  добу  , грн
+    deposit = Column(Float, nullable=False)             # заставн а  сума ,  грн
+    status = Column(String(20), default="available")    # availabl e |    rented    |    maintenance
     rentals = relationship("Rental", back_populates="vehicle")
 
 

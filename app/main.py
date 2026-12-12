@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-"""REST API + роздача React-інтерфейсу (клієнтська частина: /, адмін-частина: /admin)."""
-=======
-"""REST API + роздача веб-інтерфейсу (клієнтська частина: /, адмін-частина: /admin)."""
->>>>>>> 59f9ca6884ae3675dda5995260a33535df3702ce
+
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
